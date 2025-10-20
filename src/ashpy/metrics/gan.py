@@ -287,39 +287,6 @@ class InceptionScore(Metric):
         """
         updater = lambda value: lambda: self._metric.update_state(value)
 
-        # Generate the images created with the AshPy Context's generator
-        for real_xy, noise in context.dataset:
-            _, real_y = real_xy
-
-            g_inputs = noise
-            if len(context.generator_model.inputs) == 2:
-                g_inputs = [noise, real_y]
-
-            fake = context.generator_model(
-                g_inputs, training=context.log_eval_mode == LogEvalMode.TRAIN
-            )
-
-            # rescale images between 0 and 1
-            fake = (fake + 1.0) / 2.0
-
-            # Resize images to 299x299
-            fake = tf.image.resize(fake, (299, 299))
-
-            try:
-                fake = tf.image.grayscale_to_rgb(fake)
-            except ValueError:
-                # Images are already RGB
-                pass
-
-            # Calculate the inception score
-            inception_score_per_batch = self.inception_score(fake)
-
-            # Update the Mean metric created for this context
-            # self._metric.update_state(mean)
-            self._distribute_strategy.experimental_run_v2(
-                updater(inception_score_per_batch)
-            )
-
     def inception_score(self, images: tf.Tensor) -> tf.Tensor:
         """
         Compute the Inception Score.
