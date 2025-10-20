@@ -30,7 +30,7 @@ if TYPE_CHECKING:
     from ashpy.contexts import Context
 
 
-class Metric(ABC):
+class Metric():
     """
     Metric is the abstract class that every ash Metric must implement.
 
