@@ -128,11 +128,6 @@ class Metric(ABC):
         return self._metric
 
     @property
-    def model_selection_operator(self) -> Optional[Callable]:
-        """Retrieve the operator used for model selection."""
-        return self._model_selection_operator
-
-    @property
     def logdir(self) -> str:
         """Retrieve the log directory."""
         return self._logdir
@@ -195,17 +190,6 @@ class Metric(ABC):
 
         with open(filename, "w+") as fp:
             json.dump(data, fp, indent=4)
-
-    @abstractmethod
-    def update_state(self, context: Context) -> None:
-        """
-        Update the internal state of the metric, using the information from the context object.
-
-        Args:
-            context (:py:class:`ashpy.contexts.Context`): An AshPy Context holding
-                all the information the Metric needs.
-
-        """
 
     def result(self):
         """
