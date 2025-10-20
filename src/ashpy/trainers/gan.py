@@ -242,17 +242,6 @@ class AdversarialTrainer(Trainer):
         if len(self._generator.inputs) == 2:
             g_inputs = [g_inputs, real_y]
 
-        with tf.GradientTape(persistent=True) as tape:
-            fake = self._generator(g_inputs, training=True)
-
-            d_loss = self._discriminator_loss(
-                self._context, fake=fake, real=real_x, condition=real_y, training=True
-            )
-
-            g_loss = self._generator_loss(
-                self._context, fake=fake, real=real_x, condition=real_y, training=True
-            )
-
         # check that we have some trainable_variables
         assert self._generator.trainable_variables
         assert self._discriminator.trainable_variables
