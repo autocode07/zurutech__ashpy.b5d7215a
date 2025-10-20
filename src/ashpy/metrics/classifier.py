@@ -125,14 +125,6 @@ class ClassifierMetric(Metric):
         self._processing_predictions = processing_predictions
 
     def update_state(self, context: ClassifierContext) -> None:
-        """
-        Update the internal state of the metric, using the information from the context object.
-
-        Args:
-            context (:py:class:`ashpy.contexts.ClassifierContext`): An AshPy Context holding
-                all the information the Metric needs.
-
-        """
         for features, labels in context.dataset:
             predictions = context.classifier_model(
                 features, training=context.log_eval_mode == LogEvalMode.TRAIN
@@ -146,3 +138,11 @@ class ClassifierMetric(Metric):
                     ),
                 )
             )
+        """
+        Update the internal state of the metric, using the information from the context object.
+
+        Args:
+            context (:py:class:`ashpy.contexts.ClassifierContext`): An AshPy Context holding
+                all the information the Metric needs.
+
+        """
