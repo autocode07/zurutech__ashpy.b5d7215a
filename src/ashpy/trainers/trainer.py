@@ -96,7 +96,7 @@ class Trainer(ABC):
         self._checkpoint = tf.train.Checkpoint()
         self._checkpoint.objects = []
         self._checkpoint.objects.extend(
-            [self._global_step, self._steps_per_epoch] + self._callbacks
+            self._callbacks + [self._global_step, self._steps_per_epoch]
         )
         self._logdir = logdir
         self._manager = tf.train.CheckpointManager(
