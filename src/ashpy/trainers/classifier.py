@@ -241,12 +241,6 @@ class ClassifierTrainer(Trainer):
                     # increase global step
                     self._global_step.assign_add(1)
 
-                    # log loss if needed
-                    if log_freq > 0 and tf.equal(
-                        tf.math.mod(self._global_step, log_freq), 0
-                    ):
-                        tf.print(f"[{self._global_step.numpy()}] loss: {loss}")
-
                     # measure performance
                     # this can also be moved to on_batch_end
                     self._measure_performance_if_needed(
